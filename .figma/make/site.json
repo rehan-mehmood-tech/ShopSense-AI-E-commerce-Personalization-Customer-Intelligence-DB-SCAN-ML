@@ -1,0 +1,10 @@
+{
+  "description": "Explore customer segments, purchase patterns, and product recommendations with a retail intelligence platform built for e-commerce and CRM teams.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
