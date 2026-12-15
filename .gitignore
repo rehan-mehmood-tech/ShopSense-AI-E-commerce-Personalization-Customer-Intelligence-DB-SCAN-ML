@@ -3,6 +3,13 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+playwright-report/
+test-results/
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo

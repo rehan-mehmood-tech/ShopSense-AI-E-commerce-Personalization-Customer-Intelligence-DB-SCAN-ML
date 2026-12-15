@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: shopsense-ai-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt && python -m backend.validate
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port "$PORT"
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.18
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: SHOPSENSE_CORS_ORIGINS
+        sync: false
