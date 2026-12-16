@@ -1,9 +1,11 @@
 """Load and cross-check trusted exports once per API process."""
 
 import csv
+import gzip
 import hashlib
 import json
 import warnings
+import zlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime
@@ -209,14 +211,38 @@ def load_products(root: Path, database: Path, metadata: dict) -> tuple[dict, lis
     return products, codes, similarity, summary
 
 
-def load_artifacts(root: Path, cache: Path) -> Artifacts:
+def check_artifact_files(root: Path) -> None:
     missing = [name for name in FILES if not (root / name).is_file()]
     if missing:
-        raise FileNotFoundError(f"Missing required ShopSense artifacts in {root}: {', '.join(missing)}")
+        raise FileNotFoundError(
+            f"Missing required ShopSense artifacts in {root}: {', '.join(missing)}. "
+            "Restore the complete export or correct SHOPSENSE_ARTIFACT_DIR."
+        )
+    pointer_header = b"version https://git-lfs.github.com/spec/v1"
+    for name in FILES:
+        with (root / name).open("rb") as artifact:
+            prefix = artifact.read(len(pointer_header))
+        if prefix == pointer_header:
+            raise ValueError(
+                f"{root / name} is a Git LFS pointer. Restore the original artifact bytes "
+                "and ensure the deployment checkout contains the full file."
+            )
+        if name == "transactions.csv.gz" and not prefix.startswith(b"\x1f\x8b"):
+            raise ValueError(f"{root / name} is not a gzip file. Restore the original transaction export.")
+
+
+def load_artifacts(root: Path, cache: Path) -> Artifacts:
+    check_artifact_files(root)
     metadata = read_json(root, "model_metadata.json")
-    with (root / "transactions.csv.gz").open("rb") as compressed:
+    archive = root / "transactions.csv.gz"
+    with archive.open("rb") as compressed:
         digest = hashlib.file_digest(compressed, "sha256").hexdigest()
-    database = prepare_index(root / "transactions.csv.gz", cache, digest)
+    try:
+        database = prepare_index(archive, cache, digest)
+    except (gzip.BadGzipFile, EOFError, zlib.error) as error:
+        raise ValueError(
+            f"{archive} contains corrupt or truncated gzip data. Restore the original transaction export."
+        ) from error
     customers, points, segments = load_customers(root, metadata)
     products, codes, similarity, summary = load_products(root, database, metadata)
     sample_customers = [key for key, profile in customers.items() if profile["segmentId"] >= 0]

@@ -145,6 +145,7 @@
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
 
-# Hosting checkouts need the transaction archive and component assets as Git blobs.
+# Hosting checkouts need the transaction archive, similarity matrix, and component assets as Git blobs.
 "/ ml model/transactions.csv.gz" -filter -diff -merge -text
+"/ ml model/product_similarity.npz" -filter -diff -merge -text
 /shopsense_component/web/** -filter -diff -merge

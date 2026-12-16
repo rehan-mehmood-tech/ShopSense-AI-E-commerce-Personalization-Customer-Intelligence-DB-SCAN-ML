@@ -1,3 +1,4 @@
+import gzip
 import math
 import tempfile
 import unittest
@@ -41,6 +42,25 @@ class ShopSenseApiTests(unittest.TestCase):
         self.assertEqual(metadata["clustering"]["eps"], .45)
         self.assertEqual(metadata["clustering"]["pca_explained_variance_percent"], 95.11)
         self.assertEqual(metadata["clustering"]["features"], ["recency", "frequency", "monetary"])
+
+    def test_artifact_validation_reports_pointer_and_corrupt_gzip(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in FILES:
+                (root / name).write_bytes(b"{}")
+            archive = root / "transactions.csv.gz"
+            archive.write_bytes(gzip.compress(b""))
+            matrix = root / "product_similarity.npz"
+            matrix.write_bytes(b"version https://git-lfs.github.com/spec/v1\n")
+            with self.assertRaisesRegex(ValueError, r"product_similarity\.npz is a Git LFS pointer"):
+                load_artifacts(root, root / "cache")
+            matrix.write_bytes(b"{}")
+            archive.write_bytes(b"invalid")
+            with self.assertRaisesRegex(ValueError, "not a gzip file"):
+                load_artifacts(root, root / "cache")
+            archive.write_bytes(gzip.compress(b"")[:-4])
+            with self.assertRaisesRegex(ValueError, "corrupt or truncated gzip data"):
+                load_artifacts(root, root / "cache")
 
     def test_dashboard_and_projection_counts(self):
         summary = self.get("/dashboard/summary")
