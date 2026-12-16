@@ -88,11 +88,11 @@ export default function ModelIntelligence({ summary }: { summary: DashboardSumma
             </label>
             <div className="config-chart" aria-label="Tuning sample noise ratio by eps">
               <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                <LineChart data={experiments}><CartesianGrid stroke="#E8EBE7" vertical={false} />
+                <LineChart data={experiments}><CartesianGrid stroke="var(--border)" vertical={false} />
                   <XAxis dataKey="eps" axisLine={false} tickLine={false} />
                   <YAxis unit="%" width={44} axisLine={false} tickLine={false} />
                   <Tooltip labelFormatter={(value) => "eps " + value} formatter={(value) => [value + "%", "Noise"]} />
-                  <Line dataKey="noisePercent" stroke="#356B58" strokeWidth={2} dot={{ r: 4 }} isAnimationActive={false} />
+                  <Line dataKey="noisePercent" stroke="var(--green)" strokeWidth={2} dot={{ r: 4 }} isAnimationActive={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

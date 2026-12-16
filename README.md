@@ -192,7 +192,7 @@ For an existing Render API service, check **Environment → PYTHON_VERSION**. Se
 
 If Streamlit reports missing component assets, rebuild and check that the selected GitHub branch includes the component manifest, CSS, and all JavaScript chunks. If the React interface reports an unavailable service, open Render's health URL first and confirm that the Streamlit app's exact HTTPS origin is allowed. After an idle period, Render's free instance can take time to wake up.
 
-Public deployment is pending.
+[Open ShopSense AI on Streamlit Community Cloud](https://shopsense-ai-e-commerce-customer-intelligence-db-scan-ml.streamlit.app/) · [Render API health](https://shopsense-ai-e-commerce-personalization.onrender.com/api/v1/health)
 
 ## Limitations and future work
 

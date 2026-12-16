@@ -3,9 +3,10 @@
 @source not "../shopsense_component/web";
 
 :root {
-  --bg: #fafaf8; --surface: #fff; --surface-2: #f3f4f1; --ink: #202420; --muted: #737a74;
-  --border: #e5e9e3; --green: #356b58; --green-dark: #285341; --green-soft: #e7f1ea;
-  --gold: #c9a86a; --blue: #7189a6; --warning: #b77b38; --error: #b45353;
+  --bg: #f9f8f4; --surface: #fff; --surface-2: #eef2ec; --ink: #18241e; --muted: #526158;
+  --border: #d6ded5; --green: #205c46; --green-dark: #184633; --green-soft: #deeee3;
+  --gold: #c59a54; --blue: #456783; --warning: #895822; --error: #9e3737;
+  --forest-surface: #17362b; --shadow-card: 0 2px 8px #1836280a;
   --sidebar: 244px; --radius: 16px; font-family: "DM Sans", sans-serif; color: var(--ink);
 }
 * { scrollbar-width: thin; scrollbar-color: #cbd1cc transparent; }
@@ -194,6 +195,44 @@ button:disabled { cursor: default; opacity: .52; }
 .drawer::backdrop { background: #1d282240; backdrop-filter: blur(2px); }
 .drawer-content { padding: 24px; min-height: 100%; }
 .drawer-close { position: sticky; top: 0; margin: -8px -8px -36px auto; }
+
+/* Shared surfaces and interaction states */
+.sidebar { background: #f0f3ed; }
+.sidebar nav button { color: var(--muted); }
+.sidebar nav button.active { background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+.topbar { background: var(--surface); }
+.page { padding-top: clamp(30px, 4vw, 58px); }
+.page-heading h1, .hero-copy h1 { font-weight: 700; }
+.section-title h2 { font-weight: 700; }
+.metric small { color: var(--muted); }
+.metric strong, .score, .table-scroll td { font-variant-numeric: tabular-nums; }
+.product-card, .chart-panel, .behavior-panel, .rfm-panel, .catalog-panel, .product-focus,
+.ranked-list, .technical-panel, .diagnostics-panel { box-shadow: var(--shadow-card); }
+.secondary-button:hover:not(:disabled), .icon-button:hover, .select-wrap:hover,
+.catalog-list button:hover, .ranked-list button:hover { background: var(--surface-2); }
+.search-box:focus-within { box-shadow: inset 0 -2px var(--green); }
+.inline-field select, .cluster-legend button { min-height: 36px; }
+.resource-notice { border: 1px solid var(--border); }
+
+/* Product lists, customer metrics, and model details */
+.product-copy h3 { color: var(--ink); font-weight: 700; }
+.product-meta > span:last-child { background: var(--surface-2); padding: 4px 8px; border-radius: 99px; }
+.product-visual svg { color: var(--green); }
+.cluster-legend button, .catalog-list strong, .ranked-list strong { font-size: 12px; }
+.cluster-legend button.active { color: var(--green-dark); font-weight: 700; }
+.chart-tooltip, .strategy-panel, .model-hero { background: var(--forest-surface); }
+.chart-tooltip span, .chart-tooltip small { font-size: 11px; }
+.rfm-bar > span, .rfm-panel > small, .crm-insights li span { font-size: 12px; }
+.table-scroll th { font-size: 10px; background: var(--surface-2); }
+.table-scroll td { font-size: 12px; }
+.table-scroll tbody tr:nth-child(even) { background: #f8faf6; }
+.table-scroll tbody tr:hover { background: var(--surface-2); }
+.catalog-list small, .ranked-list small { font-size: 11px; }
+.catalog-list button.active { box-shadow: inset 3px 0 var(--green); }
+.ranked-list .score { padding: 3px 7px; border-radius: 6px; background: var(--green-soft); }
+.diagnostic-empty p, .limitation-grid p { font-size: 12px; }
+.model-eval-table td:nth-child(n+3), .model-eval-table th:nth-child(n+3) { text-align: right; }
+
 @media (min-width: 901px) and (max-width: 1180px) {
   .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .profile-grid article:nth-child(3) { border-top: 1px solid var(--border); border-left: 0; }
@@ -222,4 +261,6 @@ button:disabled { cursor: default; opacity: .52; }
   .unavailable-metrics div { padding-inline: 8px; }
   .comparison-band { padding-inline: 17px; }
   .section-title .inline-field { margin-left: 0; }
+  .menu-button, .mobile-close { min-height: 44px; }
+  .cluster-legend button { min-height: 40px; }
 }

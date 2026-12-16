@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import streamlit as st
@@ -6,7 +7,11 @@ from streamlit.errors import StreamlitSecretNotFoundError
 
 from shopsense_component import mount
 
-st.set_page_config(page_title="ShopSense AI", layout="wide")
+st.set_page_config(
+    page_title="ShopSense AI | Customer Intelligence",
+    page_icon=str(Path(__file__).with_name("public") / "favicon.png"),
+    layout="wide",
+)
 
 
 def api_url() -> str:

@@ -31,6 +31,10 @@ async function checkLayout(page, width, workspace) {
       width: document.documentElement.scrollWidth,
       mainScrollWidth: main.scrollWidth,
       mainWidth: main.clientWidth,
+      shellTop: document.querySelector(".app-shell").getBoundingClientRect().top,
+      topbarExposed: !!document.elementFromPoint(innerWidth - 20, 20)?.closest(".topbar"),
+      pageHeight: document.scrollingElement.scrollHeight,
+      viewportHeight: innerHeight,
       bad: elements.filter((item) => {
         const box = item.getBoundingClientRect();
         return box.width && (box.left < -1 || box.right > innerWidth + 1);
@@ -45,6 +49,9 @@ async function checkLayout(page, width, workspace) {
   assert.ok(layout.width <= width && layout.mainScrollWidth <= layout.mainWidth + 1 && layout.bad.length === 0,
     workspace + " overflows at " + width + "px: " + JSON.stringify(layout));
   assert.ok(layout.scrolled, workspace + " footer cannot be reached at " + width + "px");
+  assert.equal(layout.shellTop, 0, workspace + " app shell should start at the top of the viewport");
+  assert.ok(layout.topbarExposed, workspace + " top bar is covered");
+  assert.ok(layout.pageHeight <= layout.viewportHeight + 1, workspace + " host document scrolls outside the app");
   await page.evaluate(() => document.querySelector(".main-scroll").scrollTo({ top: 0, behavior: "instant" }));
 }
 
@@ -120,6 +127,7 @@ async function smoke(page) {
   await openWorkspace(page, workspaces[4]);
   await page.getByText("Popularity baseline", { exact: true }).first().waitFor();
   await page.getByLabel("Tuning sample min_samples").selectOption("8");
+  assert.equal(await page.title(), "ShopSense AI | Model Intelligence");
   assert.equal(await page.locator("link[rel='apple-touch-icon']").count(), 1);
   const iconLocation = await page.locator("link[rel='apple-touch-icon']").evaluate((link) => link.href);
   for (const icon of ["/favicon.svg", "/favicon.ico", "/favicon.png", "/apple-touch-icon.png"]) {

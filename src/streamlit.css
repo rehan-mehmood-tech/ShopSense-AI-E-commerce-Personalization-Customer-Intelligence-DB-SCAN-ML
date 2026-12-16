@@ -6,4 +6,14 @@
   background: var(--bg);
   color: var(--ink);
   font-family: "DM Sans", sans-serif;
+  color-scheme: light;
+}
+
+/* Keep Streamlit's own toolbar accessible until React takes over the viewport. */
+body:has(.shopsense-streamlit .app-shell) [data-testid="stHeader"] {
+  visibility: hidden;
+}
+
+body:has(.shopsense-streamlit .app-shell) {
+  overflow: hidden;
 }

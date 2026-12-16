@@ -101,7 +101,7 @@ export default function SegmentationLab({ customerId, selectCustomer, openCustom
           <div className="scatter-wrap" aria-label="Customer PCA scatter plot">
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <ScatterChart margin={{ top: 14, right: 12, bottom: 15, left: 9 }}>
-                <CartesianGrid stroke="#E8EBE7" strokeDasharray="3 5" />
+                <CartesianGrid stroke="var(--border)" strokeDasharray="3 5" />
                 <XAxis type="number" dataKey="x" name="PCA component 1" domain={["dataMin", "dataMax"]}
                   tickFormatter={(value) => decimal.format(value)} tick={{ fontSize: 11 }}
                   label={{ value: "PCA component 1", position: "insideBottom", offset: -8, fontSize: 11 }} />
@@ -118,7 +118,7 @@ export default function SegmentationLab({ customerId, selectCustomer, openCustom
                     if (point) selectCustomer(point.customerId);
                   }} />)}
                 {chosen && (selectedCluster === "all" || chosen.segmentId === selectedCluster) && <Scatter
-                  name="Selected customer" data={[chosen]} fill="#C9A86A" stroke="#202420" isAnimationActive={false}
+                  name="Selected customer" data={[chosen]} fill="var(--gold)" stroke="var(--ink)" isAnimationActive={false}
                   shape="diamond" onClick={() => openCustomer(chosen.customerId)} />}
               </ScatterChart>
             </ResponsiveContainer>

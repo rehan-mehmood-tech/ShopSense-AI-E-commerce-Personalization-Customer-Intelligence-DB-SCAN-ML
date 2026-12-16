@@ -23,8 +23,8 @@ const navItems = [
 type Workspace = (typeof navItems)[number]["id"];
 type Location = { workspace: Workspace; customer?: string; product?: string; compare?: string };
 
-function readLocation(): Location {
-  const params = new URLSearchParams(window.location.search);
+function readLocation(navigationWindow: Window): Location {
+  const params = new URLSearchParams(navigationWindow.location.search);
   const workspace = navItems.find((item) => item.id === params.get("workspace"))?.id ?? "discover";
   return {
     workspace, customer: params.get("customer") || undefined,
@@ -51,8 +51,8 @@ function CustomerWorkspace({ page, customerId, summary, compareId, setCustomer, 
   return page === "discover" ? <Discover {...props} /> : <CustomerIntelligence {...props} openAffinity={openAffinity} />;
 }
 
-export default function App() {
-  const [location, setLocation] = useState(readLocation);
+export default function App({ navigationWindow = window }: { navigationWindow?: Window }) {
+  const [location, setLocation] = useState(() => readLocation(navigationWindow));
   const [drawerItem, setDrawerItem] = useState<ProductRecommendation | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -69,10 +69,10 @@ export default function App() {
   const productCode = location.product ?? summary.data?.defaultProductCode;
 
   useEffect(() => {
-    const update = () => { setLocation(readLocation()); setDrawerItem(null); setSidebarOpen(false); };
-    window.addEventListener("popstate", update);
-    return () => window.removeEventListener("popstate", update);
-  }, []);
+    const update = () => { setLocation(readLocation(navigationWindow)); setDrawerItem(null); setSidebarOpen(false); };
+    navigationWindow.addEventListener("popstate", update);
+    return () => navigationWindow.removeEventListener("popstate", update);
+  }, [navigationWindow]);
 
   useEffect(() => {
     const query = window.matchMedia("(max-width: 900px)");
@@ -89,17 +89,21 @@ export default function App() {
 
   useEffect(() => {
     main.current?.scrollTo({ top: 0, behavior: "instant" });
-    document.title = active.label + " | ShopSense AI";
-  }, [active.label]);
+    const title = "ShopSense AI | " + (page === "discover" ? "Customer Intelligence" : active.label);
+    document.title = title;
+    navigationWindow.document.title = title;
+  }, [active.label, navigationWindow, page]);
 
   function navigate(change: Partial<Location>) {
     const next = { ...location, ...change };
-    const url = new URL(window.location.href);
+    const url = new URL(navigationWindow.location.href);
     Object.entries(next).forEach(([key, value]) => {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     });
-    if (url.href !== window.location.href) window.history.pushState({}, "", url);
+    if (url.href !== navigationWindow.location.href) {
+      navigationWindow.history.pushState(navigationWindow.history.state, "", url);
+    }
     setLocation(next);
   }
 

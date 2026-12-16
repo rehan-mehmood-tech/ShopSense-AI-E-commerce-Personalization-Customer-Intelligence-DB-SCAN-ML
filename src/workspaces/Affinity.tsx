@@ -44,7 +44,7 @@ function RelationshipMap({ product, result, select }: { product: ProductSummary;
         const y = 210 + Math.sin(angle) * 145;
         const strength = score ?? sharedCustomers / maxShared;
         return <g key={neighbor.productCode}>
-          <line x1="450" y1="210" x2={x} y2={y} stroke="#B9C8C0" strokeWidth={1.5 + 8 * strength} strokeLinecap="round" />
+          <line x1="450" y1="210" x2={x} y2={y} stroke="var(--green)" strokeOpacity={0.3 + 0.5 * strength} strokeWidth={1.5 + 8 * strength} strokeLinecap="round" />
           <g className="network-node" role="button" tabIndex={0} aria-label={"Explore " + neighbor.description + " from the relationship map"}
             onClick={() => select(neighbor.productCode)} onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(neighbor.productCode); }
@@ -54,7 +54,7 @@ function RelationshipMap({ product, result, select }: { product: ProductSummary;
           </g>
         </g>;
       })}
-      <circle cx="450" cy="210" r="62" fill="#356B58" />
+      <circle cx="450" cy="210" r="62" fill="var(--green)" />
       <text x="450" y="205" textAnchor="middle" style={{ fill: "white", fontSize: 16, fontWeight: 700 }}>{product.productCode}</text>
       <text x="450" y="228" textAnchor="middle" style={{ fill: "#DCE9E2", fontSize: 12 }}>selected product</text>
     </svg>

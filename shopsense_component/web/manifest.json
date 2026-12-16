@@ -55,7 +55,7 @@
     ]
   },
   "src/streamlit.tsx": {
-    "file": "assets/streamlit-Bq9GJX53.js",
+    "file": "assets/streamlit-BARV2jSv.js",
     "name": "streamlit",
     "src": "src/streamlit.tsx",
     "isEntry": true,
@@ -72,11 +72,11 @@
       "src/workspaces/Model.tsx"
     ],
     "css": [
-      "assets/streamlit-DY1yCTc8.css"
+      "assets/streamlit-CLS27okd.css"
     ]
   },
   "src/workspaces/Affinity.tsx": {
-    "file": "assets/Affinity-BR7zwiQe.js",
+    "file": "assets/Affinity-BH4cfHPx.js",
     "name": "Affinity",
     "src": "src/workspaces/Affinity.tsx",
     "isDynamicEntry": true,
@@ -86,7 +86,7 @@
     ]
   },
   "src/workspaces/Customers.tsx": {
-    "file": "assets/Customers-CVa0hY06.js",
+    "file": "assets/Customers-CvZwLvVJ.js",
     "name": "Customers",
     "src": "src/workspaces/Customers.tsx",
     "isDynamicEntry": true,
@@ -100,7 +100,7 @@
     ]
   },
   "src/workspaces/Model.tsx": {
-    "file": "assets/Model-BAgtbRPG.js",
+    "file": "assets/Model-DiBWc3vF.js",
     "name": "Model",
     "src": "src/workspaces/Model.tsx",
     "isDynamicEntry": true,
@@ -115,7 +115,7 @@
     ]
   },
   "src/workspaces/Segmentation.tsx": {
-    "file": "assets/Segmentation-xkQReyyn.js",
+    "file": "assets/Segmentation-BfDB9jjc.js",
     "name": "Segmentation",
     "src": "src/workspaces/Segmentation.tsx",
     "isDynamicEntry": true,

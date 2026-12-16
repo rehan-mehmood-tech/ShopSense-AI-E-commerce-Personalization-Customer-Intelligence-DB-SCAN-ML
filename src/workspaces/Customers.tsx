@@ -89,15 +89,15 @@ export default function CustomerIntelligence({ customer, setCustomer, openProduc
         <div className="timeline-chart" aria-label="Monthly historical spend in GBP and order count">
           <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             <ComposedChart data={customer.timeline}>
-              <CartesianGrid stroke="#E8EBE7" vertical={false} />
+              <CartesianGrid stroke="var(--border)" vertical={false} />
               <XAxis dataKey="month" minTickGap={20} tickFormatter={(month) => formatDate(month + "-01", false)} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis yAxisId="spend" width={50} tickFormatter={(value) => "£" + new Intl.NumberFormat("en-GB", { notation: "compact" }).format(value)} tick={{ fontSize: 10 }} />
               <YAxis yAxisId="orders" orientation="right" allowDecimals={false} width={30} tick={{ fontSize: 10 }} />
               <Tooltip formatter={(value, name) => [name === "Spend" ? money.format(Number(value)) : count.format(Number(value)), name]}
                 labelFormatter={(month) => formatDate(month + "-01", false)} contentStyle={{ borderRadius: 12, border: "1px solid #E5E9E3" }} />
               <Legend />
-              <Area yAxisId="spend" type="linear" dataKey="spend" name="Spend" fill="#E7F1EA" stroke="#356B58" strokeWidth={2} isAnimationActive={false} />
-              <Line yAxisId="orders" type="linear" dataKey="orders" name="Orders" stroke="#A47937" strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
+              <Area yAxisId="spend" type="linear" dataKey="spend" name="Spend" fill="var(--green-soft)" stroke="var(--green)" strokeWidth={2} isAnimationActive={false} />
+              <Line yAxisId="orders" type="linear" dataKey="orders" name="Orders" stroke="var(--warning)" strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
