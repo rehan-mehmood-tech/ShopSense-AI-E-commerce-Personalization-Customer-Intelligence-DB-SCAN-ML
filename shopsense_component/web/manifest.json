@@ -1,0 +1,129 @@
+{
+  "_CartesianChart-KoYuZ5kO.js": {
+    "file": "assets/CartesianChart-KoYuZ5kO.js",
+    "name": "CartesianChart",
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js",
+      "_react-dom-QHTWgSan.js"
+    ]
+  },
+  "_Line-B-fLYFmB.js": {
+    "file": "assets/Line-B-fLYFmB.js",
+    "name": "Line",
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js",
+      "_CartesianChart-KoYuZ5kO.js"
+    ]
+  },
+  "_WorkspaceUI-CN2pvnuI.js": {
+    "file": "assets/WorkspaceUI-CN2pvnuI.js",
+    "name": "WorkspaceUI"
+  },
+  "_database-R0sdqPV5.js": {
+    "file": "assets/database-R0sdqPV5.js",
+    "name": "database",
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js"
+    ]
+  },
+  "_info-2tE7hRlA.js": {
+    "file": "assets/info-2tE7hRlA.js",
+    "name": "info",
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js"
+    ]
+  },
+  "_layers-3rlnUlJy.js": {
+    "file": "assets/layers-3rlnUlJy.js",
+    "name": "layers",
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js"
+    ]
+  },
+  "_react-dom-QHTWgSan.js": {
+    "file": "assets/react-dom-QHTWgSan.js",
+    "name": "react-dom",
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js"
+    ]
+  },
+  "_sliders-horizontal-CrhFCvJh.js": {
+    "file": "assets/sliders-horizontal-CrhFCvJh.js",
+    "name": "sliders-horizontal",
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js"
+    ]
+  },
+  "src/streamlit.tsx": {
+    "file": "assets/streamlit-Bq9GJX53.js",
+    "name": "streamlit",
+    "src": "src/streamlit.tsx",
+    "isEntry": true,
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js",
+      "_react-dom-QHTWgSan.js",
+      "_database-R0sdqPV5.js",
+      "_layers-3rlnUlJy.js"
+    ],
+    "dynamicImports": [
+      "src/workspaces/Customers.tsx",
+      "src/workspaces/Segmentation.tsx",
+      "src/workspaces/Affinity.tsx",
+      "src/workspaces/Model.tsx"
+    ],
+    "css": [
+      "assets/streamlit-DY1yCTc8.css"
+    ]
+  },
+  "src/workspaces/Affinity.tsx": {
+    "file": "assets/Affinity-BR7zwiQe.js",
+    "name": "Affinity",
+    "src": "src/workspaces/Affinity.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js",
+      "_info-2tE7hRlA.js"
+    ]
+  },
+  "src/workspaces/Customers.tsx": {
+    "file": "assets/Customers-CVa0hY06.js",
+    "name": "Customers",
+    "src": "src/workspaces/Customers.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js",
+      "_react-dom-QHTWgSan.js",
+      "_database-R0sdqPV5.js",
+      "_info-2tE7hRlA.js",
+      "_CartesianChart-KoYuZ5kO.js",
+      "_Line-B-fLYFmB.js"
+    ]
+  },
+  "src/workspaces/Model.tsx": {
+    "file": "assets/Model-BAgtbRPG.js",
+    "name": "Model",
+    "src": "src/workspaces/Model.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js",
+      "_database-R0sdqPV5.js",
+      "_layers-3rlnUlJy.js",
+      "_info-2tE7hRlA.js",
+      "_sliders-horizontal-CrhFCvJh.js",
+      "_CartesianChart-KoYuZ5kO.js",
+      "_Line-B-fLYFmB.js"
+    ]
+  },
+  "src/workspaces/Segmentation.tsx": {
+    "file": "assets/Segmentation-xkQReyyn.js",
+    "name": "Segmentation",
+    "src": "src/workspaces/Segmentation.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_WorkspaceUI-CN2pvnuI.js",
+      "_info-2tE7hRlA.js",
+      "_sliders-horizontal-CrhFCvJh.js",
+      "_CartesianChart-KoYuZ5kO.js"
+    ]
+  }
+}

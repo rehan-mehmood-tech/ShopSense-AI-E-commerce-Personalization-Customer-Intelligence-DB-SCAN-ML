@@ -1,0 +1,7 @@
+[project]
+name = "shopsense-component"
+version = "1.0.0"
+
+[[tool.streamlit.component.components]]
+name = "react"
+asset_dir = "web"

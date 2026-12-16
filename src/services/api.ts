@@ -16,7 +16,11 @@ import type {
   SegmentProfile,
 } from "../types/api";
 
-const base = (import.meta.env.VITE_API_BASE_URL || "/api/v1").replace(/\/$/, "");
+let base = (import.meta.env.VITE_API_BASE_URL || "/api/v1").replace(/\/$/, "");
+
+export function setApiBaseUrl(url: string) {
+  base = url;
+}
 const encoded = encodeURIComponent;
 type Query = Record<string, string | number | boolean | undefined>;
 

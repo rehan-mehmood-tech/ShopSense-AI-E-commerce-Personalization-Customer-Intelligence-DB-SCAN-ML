@@ -5,6 +5,8 @@ build/
 .env*
 !.env.example
 .venv/
+*.egg-info/
+.streamlit/secrets.toml
 __pycache__/
 *.py[cod]
 .pytest_cache/

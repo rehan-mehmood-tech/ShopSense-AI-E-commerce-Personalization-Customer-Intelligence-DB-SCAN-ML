@@ -25,7 +25,7 @@ async function openWorkspace(page, [workspace, title, content], params = "") {
 
 async function checkLayout(page, width, workspace) {
   const layout = await page.evaluate(() => {
-    const main = document.querySelector("main");
+    const main = document.querySelector(".main-scroll");
     const elements = [...document.querySelectorAll(".page, .page > section, .topbar, footer, .chart-panel, .product-focus")];
     return {
       width: document.documentElement.scrollWidth,
@@ -45,7 +45,7 @@ async function checkLayout(page, width, workspace) {
   assert.ok(layout.width <= width && layout.mainScrollWidth <= layout.mainWidth + 1 && layout.bad.length === 0,
     workspace + " overflows at " + width + "px: " + JSON.stringify(layout));
   assert.ok(layout.scrolled, workspace + " footer cannot be reached at " + width + "px");
-  await page.evaluate(() => document.querySelector("main").scrollTo({ top: 0, behavior: "instant" }));
+  await page.evaluate(() => document.querySelector(".main-scroll").scrollTo({ top: 0, behavior: "instant" }));
 }
 
 async function searchCustomer(page, buttonName, id) {
@@ -121,8 +121,9 @@ async function smoke(page) {
   await page.getByText("Popularity baseline", { exact: true }).first().waitFor();
   await page.getByLabel("Tuning sample min_samples").selectOption("8");
   assert.equal(await page.locator("link[rel='apple-touch-icon']").count(), 1);
+  const iconLocation = await page.locator("link[rel='apple-touch-icon']").evaluate((link) => link.href);
   for (const icon of ["/favicon.svg", "/favicon.ico", "/favicon.png", "/apple-touch-icon.png"]) {
-    const response = await page.request.get(base + icon);
+    const response = await page.request.get(new URL(icon.slice(1), iconLocation).href);
     assert.equal(response.status(), 200);
     assert.match(response.headers()["content-type"], /image/);
   }
@@ -136,7 +137,11 @@ async function checkRecovery(browser) {
   await page.route("**/api/v1/dashboard/summary", async (route) => {
     if (++attempts === 1) {
       await firstResponse;
-      await route.fulfill({ status: 503, contentType: "application/json", body: '{"detail":"Historical service temporarily unavailable."}' });
+      await route.fulfill({
+        status: 503, contentType: "application/json",
+        headers: { "access-control-allow-origin": new URL(base).origin },
+        body: '{"detail":"Historical service temporarily unavailable."}',
+      });
     } else {
       await route.continue();
     }

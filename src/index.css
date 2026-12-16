@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap");
 @import "tailwindcss";
+@source not "../shopsense_component/web";
 
 :root {
   --bg: #fafaf8; --surface: #fff; --surface-2: #f3f4f1; --ink: #202420; --muted: #737a74;

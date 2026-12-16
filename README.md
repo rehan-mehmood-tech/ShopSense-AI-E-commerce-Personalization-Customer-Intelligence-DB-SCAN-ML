@@ -16,6 +16,8 @@ Explore historical purchases, compare customer behavior, and inspect the evidenc
 
 ### Screenshots
 
+Captured from the local Streamlit-hosted app.
+
 ![Discover with recommendations for a historical customer](docs/screenshots/01-discover.png)
 
 <details>
@@ -79,7 +81,8 @@ The notebook held out the last invoice for each eligible historical customer and
 
 ```mermaid
 flowchart LR
-  U["Browser"] --> R["React + TypeScript / Vite"]
+  U["Browser"] --> S["Streamlit Community Cloud"]
+  S --> R["React + TypeScript / Vite component"]
   R -->|"/api/v1 JSON"| A["FastAPI + Pydantic"]
   A --> C["Read-only SQLite transaction index"]
   A --> M["Validated RFM, DBSCAN, PCA, and sparse similarity exports"]
@@ -99,7 +102,10 @@ docs/screenshots/                   Desktop and mobile screenshots
 scripts/browser-smoke.cjs           Responsive and end-to-end browser verification
  ml model/                          Eleven supplied exports (leading space in directory name)
 ShopSense_AI_DBSCAN_Training.ipynb  Training and offline evaluation notebook
-render.yaml / vercel.json           Deployment configuration
+streamlit_app.py                    Streamlit Community Cloud entrypoint
+shopsense_component/web/           Versioned component bundle and browser icons
+requirements.txt / pyproject.toml  Streamlit dependencies and component package
+render.yaml                         Render backend deployment configuration
 ```
 
 ## Run locally
@@ -128,7 +134,8 @@ Open `http://localhost:8443`. If the project preview already runs Vite, open tha
 
 | Setting | Where to set it | Purpose |
 | --- | --- | --- |
-| `VITE_API_BASE_URL` | Frontend `.env.local` or Vercel build environment | Absolute API URL ending in `/api/v1` on Vercel. Local default is `/api/v1`. |
+| `VITE_API_BASE_URL` | Frontend `.env.local` | Optional API override for the standalone Vite workflow. The default is `/api/v1`. |
+| `SHOPSENSE_API_BASE_URL` | Streamlit process environment or Community Cloud app settings | Public API address ending in `/api/v1`, provided to React at runtime. |
 | `VITE_API_PROXY_TARGET` | Frontend `.env.local` or shell | Local proxy upstream, default `http://127.0.0.1:8000`. |
 | `SHOPSENSE_CORS_ORIGINS` | Backend shell or Render environment | Comma-separated allowed frontend origins, including scheme and host. Local same-origin proxy works with an empty list. |
 | `SHOPSENSE_ARTIFACT_DIR` | Backend shell or Render environment | Optional artifact directory override. |
@@ -146,13 +153,42 @@ node scripts/browser-smoke.cjs
 
 The browser script uses local Chrome and the running backend. It checks six viewport widths from 320 to 1440 pixels, customer and product selection, navigation and history, CSV export, keyboard behavior, chart interactions, and loading and retry. It saves all six screenshots above. Set `SHOPSENSE_CHROME_PATH` if Chrome is installed elsewhere. To use a separate Vite preview of the production build, run `corepack pnpm preview --port 4173` and set `$env:SHOPSENSE_FRONTEND_URL = 'http://127.0.0.1:4173'`.
 
-## Deploy on Render and Vercel
+### Run the Streamlit-hosted app locally
 
-1. Push the React source, backend source, deployment configs, and the eleven supplied artifacts to the repository branch connected to hosting.
-2. Create a Render Blueprint from `render.yaml`. The build installs dependencies and runs `backend.validate`. The web process binds to Render's `PORT` and reports readiness at `/api/v1/health`. Inspect the build logs and verify that endpoint returns `status: ready`. [Render Blueprint reference](https://render.com/docs/blueprint-spec)
-3. Import the root project into Vercel with the Vite preset. Set `VITE_API_BASE_URL` to the actual Render HTTPS origin followed by `/api/v1`. Vercel builds `dist/` and serves workspace deep links using the rewrite in `vercel.json`. [Vercel Vite guide](https://vercel.com/docs/frameworks/frontend/vite)
-4. Set Render's `SHOPSENSE_CORS_ORIGINS` to the deployed Vercel HTTPS origin, including any additional origins you intend to use. Redeploy or restart the API after changing this value. Verify the frontend loads records, including when opening a customer or product URL directly.
-5. Check Render logs for startup validation errors and Vercel logs for build issues. Render's Free plan is intended for demonstrations and can spin down when idle. Its filesystem changes are ephemeral. The transaction index is reproducible from the versioned export. [Render Free services](https://render.com/docs/free)
+Start FastAPI using the commands above after setting `$env:SHOPSENSE_CORS_ORIGINS = 'http://127.0.0.1:8501'` in the API terminal. In the Streamlit terminal, run:
+
+```powershell
+corepack pnpm install --frozen-lockfile
+corepack pnpm build:streamlit
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:SHOPSENSE_API_BASE_URL = 'http://127.0.0.1:8000/api/v1'
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open `http://127.0.0.1:8501`. To run the same browser checks against Streamlit, set `$env:SHOPSENSE_FRONTEND_URL = 'http://127.0.0.1:8501'` before running `node scripts/browser-smoke.cjs`. Set the API base URL to the deployed Render URL to test against that service, and add the local Streamlit origin to the Render allowlist for that test.
+
+The packaged v2 component serves the Vite build and mounts React directly in the page. The mount fills the viewport, and React handles the workspace URL, browser history, and scrolling. Python passes the public API address as component data. Keep credentials out of that URL. [Streamlit packaged components](https://docs.streamlit.io/develop/concepts/custom-components/components-v2/package-based)
+
+## Deploy on Render and Streamlit Community Cloud
+
+### Render API
+
+1. Build with `corepack pnpm build:streamlit`. Commit the complete `shopsense_component/web/` directory, app source, deployment files, and all eleven supplied ML artifacts to the GitHub branch used by both services. Confirm the transaction archive is hydrated (about 13 MB), then run `git add --renormalize -- ' ml model/transactions.csv.gz'` to stage it as a regular Git blob under the updated attributes. Streamlit installs the committed bundle from the root `requirements.txt`.
+2. In Render, choose **New → Blueprint** and connect that branch. Use root `render.yaml`. Enter the intended Streamlit HTTPS origin for `SHOPSENSE_CORS_ORIGINS` when prompted. After Streamlit assigns its final domain, set the variable to that exact origin with no path and save it.
+3. Confirm Render's build runs `backend.validate` and open `/api/v1/health` on the assigned Render HTTPS hostname. Expect `status: ready`. Render supports released Python versions through `PYTHON_VERSION`. The blueprint uses 3.13.18. The index can be regenerated from the included compressed export when the service starts with an empty cache. [Render Blueprint reference](https://render.com/docs/blueprint-spec) · [Python version settings](https://render.com/docs/python-version) · [Render Free services](https://render.com/docs/free)
+
+### Streamlit public app
+
+1. In Streamlit Community Cloud choose **Create app** and select the GitHub repository, branch, and root `streamlit_app.py` file. In **Advanced settings**, choose Python 3.13 and enter the following under Secrets, using the actual Render host.
+
+   ```toml
+   SHOPSENSE_API_BASE_URL = "https://YOUR-RENDER-HOST/api/v1"
+   ```
+
+2. Deploy, copy the assigned HTTPS app origin into Render's CORS setting, and wait for Render to apply the change. Open the Streamlit URL and verify that customer and product links reload, for example `/?workspace=customer&customer=12347`. [Deploy on Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+3. After any React change, rebuild and commit the updated component bundle alongside the source. The Render URL can change through the Streamlit setting without rebuilding the bundle.
+
+If Streamlit reports missing component assets, rebuild and check that the selected GitHub branch includes the component manifest, CSS, and all JavaScript chunks. If the React interface reports an unavailable service, open Render's health URL first and confirm that the Streamlit app's exact HTTPS origin is allowed. After an idle period, Render's free instance can take time to wake up.
 
 Public deployment is pending.
 

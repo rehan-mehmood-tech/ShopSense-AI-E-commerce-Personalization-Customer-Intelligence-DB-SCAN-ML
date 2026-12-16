@@ -9,6 +9,21 @@ import siteConfiguration from './.figma/make/site.json'
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
+  if (mode === 'streamlit') {
+    return {
+      base: './',
+      plugins: [react(), tailwindcss()],
+      build: {
+        outDir: 'shopsense_component/web',
+        manifest: 'manifest.json',
+        rolldownOptions: {
+          input: 'src/streamlit.tsx',
+          preserveEntrySignatures: 'strict',
+        },
+      },
+    }
+  }
+
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
   const env = loadEnv(mode, process.cwd(), 'VITE_')
