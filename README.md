@@ -177,6 +177,8 @@ The packaged v2 component serves the Vite build and mounts React directly in the
 2. In Render, choose **New → Blueprint** and connect that branch. Use root `render.yaml`. Enter the intended Streamlit HTTPS origin for `SHOPSENSE_CORS_ORIGINS` when prompted. After Streamlit assigns its final domain, set the variable to that exact origin with no path and save it.
 3. Confirm Render's build runs `backend.validate` and open `/api/v1/health` on the assigned Render HTTPS hostname. Expect `status: ready`. Render supports released Python versions through `PYTHON_VERSION`. The blueprint uses 3.13.18. The index can be regenerated from the included compressed export when the service starts with an empty cache. [Render Blueprint reference](https://render.com/docs/blueprint-spec) · [Python version settings](https://render.com/docs/python-version) · [Render Free services](https://render.com/docs/free)
 
+For an existing Render API service, check **Environment → PYTHON_VERSION**. Set it to `3.13.18` if it differs, then deploy the updated commit. This setting takes precedence over the root `.python-version` file. [Render Python version settings](https://render.com/docs/python-version)
+
 ### Streamlit public app
 
 1. In Streamlit Community Cloud choose **Create app** and select the GitHub repository, branch, and root `streamlit_app.py` file. In **Advanced settings**, choose Python 3.13 and enter the following under Secrets, using the actual Render host.
